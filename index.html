@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DispatchPro | Premium Logistics Solutions</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #3a86ff;
+            --secondary: #0f172a;
+            --accent: #ff006e;
+            --text-light: #f8fafc;
+            --text-dark: #1e293b;
+            --glass: rgba(255, 255, 255, 0.03);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #0b0f19;
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- UI COMPONENTS --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(58, 134, 255, 0.3);
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--primary);
+            letter-spacing: -1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+            opacity: 0.8;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+            opacity: 1;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(11, 15, 25, 0.8), rgba(11, 15, 25, 0.8)), 
+                        url('https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&q=80&w=2070') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-inline: auto;
+        }
+
+        /* --- SERVICES (GRID) --- */
+        .section-padding { padding: 100px 0; }
+        .text-center { text-align: center; margin-bottom: 60px; }
+
+        .grid-services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--glass);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            background: rgba(255,255,255,0.06);
+            border-color: var(--primary);
+            transform: translateY(-10px);
+        }
+
+        .service-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        /* --- PRICING --- */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .price-card {
+            background: #1e293b;
+            padding: 50px 30px;
+            border-radius: 24px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .price-card.featured {
+            border: 2px solid var(--primary);
+            transform: scale(1.05);
+        }
+
+        .price-card h3 { font-size: 1.5rem; margin-bottom: 10px; }
+        .price-card .cost { font-size: 3rem; font-weight: 800; margin-bottom: 20px; }
+        .price-card ul { list-style: none; margin-bottom: 30px; color: #94a3b8; }
+        .price-card li { margin: 10px 0; }
+
+        /* --- FORMS --- */
+        .contact-wrapper {
+            background: var(--glass);
+            padding: 50px;
+            border-radius: 30px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 15px;
+            background: #0f172a;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            color: white;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(58, 134, 255, 0.1);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 60px 0;
+            background: #020617;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            text-align: center;
+        }
+
+        .social-links {
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            .hero-content h1 { font-size: 2.8rem; }
+            .price-card.featured { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">DISPATCH<span style="color:white">PRO</span></div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="btn-primary" style="padding: 10px 20px; font-size: 0.8rem;">Client Portal</button>
+    </nav>
+
+    <header class="hero" id="home">
+        <div class="container hero-content">
+            <h1>Precision Logistics.<br>Maximum Profit.</h1>
+            <p>We handle the complex paperwork and aggressive negotiations so you can focus on the road. The industry's leading dispatch partner for independent owner-operators.</p>
+            <div class="hero-btns">
+                <button class="btn-primary" onclick="scrollToId('contact')">Apply Now</button>
+                <button class="btn-primary" style="background:transparent; border: 1px solid white; margin-left:15px;" onclick="scrollToId('services')">View Services</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="container section-padding" id="services">
+        <div class="text-center">
+            <h2 style="font-size: 2.5rem;">Elite Dispatch Solutions</h2>
+            <p style="color: #94a3b8;">Streamlined operations for modern carriers.</p>
+        </div>
+        <div class="grid-services">
+            <div class="service-card">
+                <i class="fas fa-truck-loading"></i>
+                <h3>Load Booking</h3>
+                <p>High-paying loads from top brokers. We fight for the best rates per mile.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-route"></i>
+                <h3>Smart Routing</h3>
+                <p>AI-driven route optimization to minimize deadhead and fuel costs.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <h3>Invoicing</h3>
+                <p>Fast billing and paperwork management. Get paid without the headache.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-headset"></i>
+                <h3>24/7 Support</h3>
+                <p>Real-time updates and emergency assistance anytime, anywhere.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="container section-padding" id="pricing">
+        <div class="text-center">
+            <h2>Scalable Pricing</h2>
+        </div>
+        <div class="pricing-grid">
+            <div class="price-card">
+                <h3>Starter</h3>
+                <div class="cost">5%</div>
+                <p>Gross per load</p>
+                <ul>
+                    <li>Single Truck Support</li>
+                    <li>Weekly Invoicing</li>
+                    <li>Basic Route Planning</li>
+                </ul>
+                <button class="btn-primary">Select Plan</button>
+            </div>
+            <div class="price-card featured">
+                <div style="position:absolute; top:10px; right:-30px; background:var(--accent); padding:5px 40px; transform:rotate(45deg); font-size:0.7rem; font-weight:bold;">POPULAR</div>
+                <h3>Professional</h3>
+                <div class="cost">7%</div>
+                <p>Gross per load</p>
+                <ul>
+                    <li>Multi-Truck Fleet</li>
+                    <li>Factorings Setup</li>
+                    <li>Premium Broker Access</li>
+                </ul>
+                <button class="btn-primary">Select Plan</button>
+            </div>
+            <div class="price-card">
+                <h3>Flat Fee</h3>
+                <div class="cost">$250</div>
+                <p>Per week / truck</p>
+                <ul>
+                    <li>Predictable Costs</li>
+                    <li>Unlimited Loads</li>
+                    <li>Full Admin Support</li>
+                </ul>
+                <button class="btn-primary">Select Plan</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="container section-padding" id="contact">
+        <div class="contact-wrapper">
+            <div class="text-center">
+                <h2>Carrier Onboarding</h2>
+                <p>Fill out the form below to start your 14-day trial.</p>
+            </div>
+            <form id="onboardingForm">
+                <div class="grid-services" style="grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="john@dispatchpro.com" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Truck Type</label>
+                    <select>
+                        <option>Dry Van</option>
+                        <option>Reefer</option>
+                        <option>Flatbed</option>
+                        <option>Box Truck</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>MC / DOT Number</label>
+                    <input type="text" placeholder="1234567">
+                </div>
+                <button type="submit" class="btn-primary" style="width:100%">Submit Application</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <i class="fab fa-linkedin"></i>
+                <i class="fab fa-twitter"></i>
+                <i class="fab fa-facebook"></i>
+            </div>
+            <p>&copy; 2026 DispatchPro Global. All rights reserved.</p>
+            <p style="font-size: 0.8rem; color: #475569; margin-top: 10px;">Terms of Service | Privacy Policy</p>
+        </div>
+    </footer>
+
+    <script>
+        function scrollToId(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Professional Form Handling
+        document.getElementById('onboardingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button');
+            const originalText = btn.innerText;
+            
+            // Visual feedback
+            btn.innerText = "Processing...";
+            btn.style.opacity = "0.7";
+            btn.disabled = true;
+
+            setTimeout(() => {
+                alert("Application received! Our team will contact you within 2 hours.");
+                btn.innerText = originalText;
+                btn.style.opacity = "1";
+                btn.disabled = false;
+                this.reset();
+            }, 1500);
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.height = '70px';
+                nav.style.background = 'rgba(2, 6, 23, 0.95)';
+            } else {
+                nav.style.height = '80px';
+                nav.style.background = 'rgba(15, 23, 42, 0.9)';
+            }
+        });
+    </script>
+</body>
+</html>
